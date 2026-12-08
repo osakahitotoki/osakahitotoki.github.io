@@ -80,9 +80,6 @@
 
       <div id="guests"></div>
 
-      <label><span data-i18n="q_period"></span> <span class="req">*</span></label>
-      <input id="f_period" required data-i18n-ph="ph_period">
-
       <div class="kz" id="kzBox" hidden>
         <div class="kzh"><span data-i18n="kz_head"></span><small data-i18n="kz_head_s"></small></div>
         <label><span data-i18n="q_futon"></span></label>
@@ -543,7 +540,6 @@ function renderGuests() {
       card.appendChild(field(T.q_contact, null, g.contact, v => g.contact = v,
         { required:true, ph:T.ph_contact, autocomplete:"email" }));
     }
-    card.appendChild(field(T.g_job, null, g.job, v => g.job = v, { ph:T.ph_job }));
     guestsDiv.appendChild(card);
   });
 }
@@ -609,9 +605,7 @@ document.getElementById("ci").addEventListener("submit", async (e) => {
   fd.append(ENTRY.names, namesValue());
   fd.append(ENTRY.natpass, natpassValue());
   fd.append(ENTRY.address, addressValue());
-  fd.append(ENTRY.job, jobValue());
   fd.append(ENTRY.contact, contactValue());
-  fd.append(ENTRY.period, document.getElementById("f_period").value);
   const fu = document.querySelector('input[name="futon"]:checked');
   if (fu) fd.append(ENTRY.futon, FUTON_OPT[fu.value]);
   const bb = document.querySelector('input[name="baby"]:checked');
